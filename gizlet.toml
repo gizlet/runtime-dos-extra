@@ -1,0 +1,23 @@
+id = "io.gizlet.runtime-dos-extra"
+name = "DOS & Extra Engines Runtime"
+version = "0.1.0"
+kind = "runtime"
+description = "Shared RetroArch 1.22.2 runtime with DOSBox Pure, EasyRPG Player, TyrQuake, ECWolf, NXEngine, Cannonball, Dinothawr and XRick for Gizlet OS, reusing Runtime 1."
+color = "#3B4A5A"
+license = "GPL-3.0-or-later"
+runtime = 1
+
+[names]
+zh-CN = "DOS 与复古引擎运行时"
+
+[descriptions]
+zh-CN = "复用 Runtime 1 的质子 OS 共享运行时，集成 RetroArch 1.22.2、DOSBox Pure、EasyRPG Player、TyrQuake、ECWolf、NXEngine、Cannonball、Dinothawr 与 XRick。"
+
+[links]
+website = "https://github.com/gizlet/runtime-dos-extra"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/launch"
+rootfs = "runtime.sqfs"

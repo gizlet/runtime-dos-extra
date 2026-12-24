@@ -1,0 +1,23 @@
+load("//runtime:defs.bzl", "retroarch_vm_test")
+
+retroarch_vm_test(
+    name = "smoke_test",
+    src = "smoke.sh",
+    cpus = 4,
+    data = [
+        "make_test_dos.py",
+        "//runtime:core_probe",
+        "//runtime:launcher",
+        "//runtime:runtime",
+        "@forky_test//:debs",
+        "@forky_test//:standalone_debs",
+    ],
+    guest_args = [
+        "$(rootpath //runtime:runtime)",
+        "$(rootpath //runtime:launcher)",
+        "$(rootpath //runtime:core_probe)",
+        "$(rootpath make_test_dos.py)",
+    ],
+    mem = 4096,
+    root = "//runtime:build-root",
+)

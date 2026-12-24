@@ -1,0 +1,97 @@
+module(name = "gizlet_runtime_dos_extra")
+
+bazel_dep(name = "gizlet_os", version = "0.0.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.28")
+bazel_dep(name = "rules_rust", version = "0.75.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+
+archive_override(
+    module_name = "gizlet_os",
+    integrity = "sha256-lSJZG4Mh4PPwxMRcfs5Ykzf+2nsErLgWOEHyevPxlI0=",
+    strip_prefix = "os-d5a50933b374918d328e13f5604b514b26dc565f",
+    urls = ["https://github.com/gizlet/os/archive/d5a50933b374918d328e13f5604b514b26dc565f.tar.gz"],
+)
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.100.0"],
+)
+use_repo(rust, "rust_toolchains")
+register_toolchains("@rust_toolchains//:all")
+
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "dosbox_pure_src",
+    downloaded_file_path = "dosbox-pure-1.0-preview6.tar.gz",
+    sha256 = "ce07149f598a3fd2768ab6e2af2f928947acbd4ea69d815c53aef5e3932929bf",
+    urls = ["https://github.com/schellingb/dosbox-pure/archive/refs/tags/1.0-preview6.tar.gz"],
+)
+
+http_file(
+    name = "easyrpg_player_src",
+    downloaded_file_path = "easyrpg-player-0.8.2.tar.gz",
+    sha256 = "6f3eaddc9a339333ab18b767d9f10b62686461d6b3c223286c7003725362036a",
+    urls = ["https://github.com/EasyRPG/Player/archive/refs/tags/0.8.2.tar.gz"],
+)
+
+http_file(
+    name = "easyrpg_liblcf_src",
+    downloaded_file_path = "easyrpg-liblcf-0.8.2.tar.gz",
+    sha256 = "c60f75873eef173d8fb99316c24b936c81cd4ad12093f8fb0a4539d9a379c220",
+    urls = ["https://github.com/EasyRPG/liblcf/archive/refs/tags/0.8.2.tar.gz"],
+)
+
+http_file(
+    name = "easyrpg_libretro_common_src",
+    downloaded_file_path = "libretro-common-ae22debd.tar.gz",
+    sha256 = "fd8775b3aad3d2a00e8ecc073cfc4d82bd43619ce75c639b93f60950fb6c1e36",
+    urls = ["https://github.com/libretro/libretro-common/archive/ae22debd425c33fe355ac2e51d9a140d7e8b3fa6.tar.gz"],
+)
+
+http_file(
+    name = "tyrquake_src",
+    downloaded_file_path = "tyrquake-6ece21d7.tar.gz",
+    sha256 = "f52f66827117858a2817a3319b6d4ec236e9665d951cf29f04ae50d140fb43f2",
+    urls = ["https://github.com/libretro/tyrquake/archive/6ece21d7ba140cf634a8db44faa3c92e89227342.tar.gz"],
+)
+
+http_file(
+    name = "ecwolf_src",
+    downloaded_file_path = "ecwolf-0cccd9a8.tar.gz",
+    sha256 = "eda0719e0d93abea3667e658764cbab21c9f370c5f6e1166c31f39fe00c3e246",
+    urls = ["https://github.com/libretro/ecwolf/archive/0cccd9a85d7ffa33fb695691a8a5db246606518c.tar.gz"],
+)
+
+http_file(
+    name = "nxengine_src",
+    downloaded_file_path = "nxengine-fd1c0686.tar.gz",
+    sha256 = "81aa24816218c2fa0ddd0f429aa20e663ed903ff573633be8bc5bc812eeb38b7",
+    urls = ["https://github.com/libretro/nxengine-libretro/archive/fd1c0686f8b4c0aea9b5addbc077e3ad7da23bb7.tar.gz"],
+)
+
+http_file(
+    name = "cannonball_src",
+    downloaded_file_path = "cannonball-2e3aa8b7.tar.gz",
+    sha256 = "a8418328ff964a6b24c2ae1f0c69738f429f38c0a3664bb8caa6eaa308324ae0",
+    urls = ["https://github.com/libretro/cannonball/archive/2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc.tar.gz"],
+)
+
+http_file(
+    name = "dinothawr_src",
+    downloaded_file_path = "dinothawr-62d3e1ec.tar.gz",
+    sha256 = "aad5b5071132f3c9ad3ce1497964cc5e1d87af31333b54c80c089b178906189e",
+    urls = ["https://github.com/libretro/Dinothawr/archive/62d3e1ecf85f0feea01cad6809a80303a87e8a28.tar.gz"],
+)
+
+http_file(
+    name = "xrick_src",
+    downloaded_file_path = "xrick-fcfde362.tar.gz",
+    sha256 = "c0cbf18280dce745b6a726cc2cc7ee72391952608301662460f5938aa38a1389",
+    urls = ["https://github.com/libretro/xrick-libretro/archive/fcfde3623a04b4e986548e06d46630fcd0bd1e18.tar.gz"],
+)
+
+debian = use_extension("//runtime:debian.bzl", "debian")
+use_repo(debian, "bookworm", "forky_build", "forky_runtime", "forky_test", "retroarch_source")

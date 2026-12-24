@@ -1,0 +1,112 @@
+{
+ "architecture": "arm64",
+ "packages": [
+  {
+   "name": "libexpat1",
+   "path": "pool/main/e/expat/libexpat1_2.11.0-2_arm64.deb",
+   "sha256": "9b589e7def4d4d2ff44cf07cba1c0fd26b993945328b3e018e9a268313f79440",
+   "size": 122540,
+   "version": "2.11.0-2"
+  },
+  {
+   "name": "libfmt12",
+   "path": "pool/main/f/fmtlib/libfmt12_12.2.1+ds1-1_arm64.deb",
+   "sha256": "c8d29a0e0667816fbcef02b9e0966a64884f955cf905e45f1d9651001685a4e5",
+   "size": 95448,
+   "version": "12.2.1+ds1-1"
+  },
+  {
+   "name": "libicu78",
+   "path": "pool/main/i/icu/libicu78_78.3-2_arm64.deb",
+   "sha256": "1f1ff7e0072bc7b273a9287829bcd367051d147426f483f17c92654ff3fa62f1",
+   "size": 9802628,
+   "version": "78.3-2"
+  },
+  {
+   "name": "libinih1",
+   "path": "pool/main/libi/libinih/libinih1_63-1_arm64.deb",
+   "sha256": "ff7ccc7e37205ca33bf3c82d84353b51c790f046ee44389d0af45dea1d84b761",
+   "size": 6716,
+   "version": "63-1"
+  },
+  {
+   "name": "libinireader0",
+   "path": "pool/main/libi/libinih/libinireader0_63-1_arm64.deb",
+   "sha256": "455ce6b5af979613996d714651f2df93cc5af6fc12f7836be272e79fb7ea6fa5",
+   "size": 13636,
+   "version": "63-1"
+  },
+  {
+   "name": "liblhasa0",
+   "path": "pool/main/l/lhasa/liblhasa0_0.5.0-1+b1_arm64.deb",
+   "sha256": "15c7109a82e11163570d89f563413a6502bfd2c5c881c7f566c25a503423d7a5",
+   "size": 22772,
+   "version": "0.5.0-1+b1"
+  },
+  {
+   "name": "libpixman-1-0",
+   "path": "pool/main/p/pixman/libpixman-1-0_0.46.4-1+b2_arm64.deb",
+   "sha256": "8c12115a885dfda259721decaa9f130d35076fa00a98cec816ee3a70d09fceb3",
+   "size": 173436,
+   "version": "0.46.4-1+b2"
+  },
+  {
+   "name": "libretro-core-info",
+   "path": "pool/main/libr/libretro-core-info/libretro-core-info_1.20.0-1_all.deb",
+   "sha256": "e73ee642923ae47c64de9932681e3e361e62ebcc7dcb37a8159d65e4eb8a3f2d",
+   "size": 74232,
+   "version": "1.20.0-1"
+  },
+  {
+   "name": "libsndfile1",
+   "path": "pool/main/libs/libsndfile/libsndfile1_1.2.2-4+b1_arm64.deb",
+   "sha256": "9bcef5fc73d0afdbb866a826aa62c6969021f019f0bfad30aacd9e7e4a63bcc6",
+   "size": 186508,
+   "version": "1.2.2-4+b1"
+  },
+  {
+   "name": "libspeexdsp1",
+   "path": "pool/main/s/speexdsp/libspeexdsp1_1.2.1-4_arm64.deb",
+   "sha256": "4da491f917b958692c711d9523b902872276f21b83a8a8c326faaa87ae27ca6b",
+   "size": 38204,
+   "version": "1.2.1-4"
+  },
+  {
+   "name": "libvorbisfile3",
+   "path": "pool/main/libv/libvorbis/libvorbisfile3_1.3.7-3+b2_arm64.deb",
+   "sha256": "27e0645eb64b100699df5022a85a507567bf348e3c194408eaf56e430309bea9",
+   "size": 20264,
+   "version": "1.3.7-3+b2"
+  },
+  {
+   "name": "libxkbcommon0",
+   "path": "pool/main/libx/libxkbcommon/libxkbcommon0_1.13.1-1_arm64.deb",
+   "sha256": "4a124636e1acaab46b288f4b659f3eb0107402037cdd97f75d631d7641a688e8",
+   "size": 136032,
+   "version": "1.13.1-1"
+  },
+  {
+   "name": "libxmp4",
+   "path": "pool/main/libx/libxmp/libxmp4_4.7.4-1_arm64.deb",
+   "sha256": "9a07c935e5993955aeb339c5d407666776bd77ce9b6aed28465cb0b7afb70adf",
+   "size": 305884,
+   "version": "4.7.4-1"
+  },
+  {
+   "name": "libxxhash0",
+   "path": "pool/main/x/xxhash/libxxhash0_0.8.3-2+b2_arm64.deb",
+   "sha256": "4cf0681fffcf75305814bf2276a733f2cabd9bcf5fe18430c74441723343e467",
+   "size": 21488,
+   "version": "0.8.3-2+b2"
+  },
+  {
+   "name": "xkb-data",
+   "path": "pool/main/x/xkeyboard-config/xkb-data_2.48-1_all.deb",
+   "sha256": "b3b59c1c304c50739f3a8f9589e08d0e1427a0de98dd132d2607ed7a62d31cb9",
+   "size": 840784,
+   "version": "2.48-1"
+  }
+ ],
+ "snapshot": "20261208T000000Z",
+ "suite": "forky"
+}
