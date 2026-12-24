@@ -6,6 +6,7 @@ retroarch_vm_test(
     cpus = 4,
     data = [
         "make_test_dos.py",
+        "//runtime:alsa_test_plugin",
         "//runtime:core_probe",
         "//runtime:launcher",
         "//runtime:runtime",
@@ -16,6 +17,7 @@ retroarch_vm_test(
         "$(rootpath //runtime:runtime)",
         "$(rootpath //runtime:launcher)",
         "$(rootpath //runtime:core_probe)",
+        "$(rootpath //runtime:alsa_test_plugin)",
         "$(rootpath make_test_dos.py)",
     ],
     mem = 4096,

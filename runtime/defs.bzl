@@ -159,6 +159,41 @@ core_probe = rule(
     },
 )
 
+def _alsa_test_plugin_impl(ctx):
+    out = ctx.outputs.out
+    inputs = {
+        ctx.file._script: "build_alsa_test_plugin.sh",
+        ctx.file._sysroot: "build_sysroot.sh",
+        ctx.file.src: "src/alsa_test_plugin.c",
+    }
+    for deb in ctx.files.build_debs:
+        inputs[deb] = "debs/" + deb.basename
+    krun_action(
+        ctx,
+        root_disk = ctx.file.root,
+        inputs = inputs,
+        outputs = [out],
+        command = ["/bin/sh", "/in/build_alsa_test_plugin.sh", _package_path(ctx, out)],
+        env = _ENV,
+        cpus = 4,
+        mem = 4096,
+        mnemonic = "AlsaTestPluginBuild",
+        progress_message = "Compiling ARM64 ALSA test plugin %{output}",
+    )
+    return [DefaultInfo(files = depset([out]))]
+
+alsa_test_plugin = rule(
+    implementation = _alsa_test_plugin_impl,
+    attrs = KRUN_ATTRS | {
+        "build_debs": attr.label(mandatory = True, allow_files = [".deb"]),
+        "src": attr.label(mandatory = True, allow_single_file = [".c"]),
+        "out": attr.output(mandatory = True),
+        "root": attr.label(mandatory = True, allow_single_file = True, cfg = "exec"),
+        "_script": attr.label(default = ":build_alsa_test_plugin.sh", allow_single_file = True),
+        "_sysroot": attr.label(default = ":build_sysroot.sh", allow_single_file = True),
+    },
+)
+
 def _retroarch_runtime_impl(ctx):
     out = ctx.outputs.out
     inputs = {

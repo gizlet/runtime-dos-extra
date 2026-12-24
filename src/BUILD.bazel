@@ -3,6 +3,7 @@ load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 package(default_visibility = ["//visibility:public"])
 
 exports_files([
+    "alsa_test_plugin.c",
     "cli.c",
     "cli.h",
     "container.c",

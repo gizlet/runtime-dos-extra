@@ -48,7 +48,8 @@ case ${1:-} in
             runtime/build_sysroot.sh runtime/build_retroarch.sh \
             runtime/build_dosbox_pure.sh runtime/build_easyrpg.sh \
             runtime/build_indie_cores.sh runtime/build_launcher.sh \
-            runtime/build_core_probe.sh runtime/build_runtime.sh \
+            runtime/build_core_probe.sh runtime/build_alsa_test_plugin.sh \
+            runtime/build_runtime.sh \
             tests/smoke.sh tests/host_smoke.sh; do
             sh -n "$script"
         done

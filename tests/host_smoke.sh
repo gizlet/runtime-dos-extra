@@ -100,10 +100,13 @@ if [ "$(id -u)" -ne 0 ]; then
     grep -q 'GIZLET_RUNNER_ROOT' "$work/refused.err"
 fi
 
-# 2. Root self-mounted runtime.sqfs (`bin/launch` loop-mounts runtime.sqfs itself).
+# 2. Root self-mounted runtime.sqfs (`bin/launch` loop-mounts runtime.sqfs itself
+#    and drops root privileges before executing RetroArch).
+chmod 0755 "$work"
+chmod -R a+rX "$rt1" "$pkg" "$content"
 save_root=$work/save-root
-mkdir -p "$save_root"
-cat > "$save_root/headless.cfg" <<'EOF'
+sudo mkdir -p "$save_root"
+sudo sh -c "cat > '$save_root/headless.cfg'" <<'EOF'
 video_driver = "null"
 audio_driver = "null"
 input_driver = "null"
@@ -113,6 +116,7 @@ sudo GIZLET_RUNTIME_1="$rt1" "$pkg/bin/launch" run \
     --dir="$content" --entry="demo.dosz" --save="$save_root" \
     -- --core dosbox_pure --max-frames=120 --verbose --appendconfig /save/headless.cfg
 grep -q 'Content ran for' "$save_root/logs/retroarch.log" || fail "root self-mount did not run 120 frames"
+[ "$(stat -c %u "$save_root/logs/retroarch.log")" = "20001" ] || fail "root self-mount did not drop UID 0 to 20001 (got $(stat -c %u "$save_root/logs/retroarch.log"))"
 
 # 3. Non-root with GIZLET_RUNNER_ROOT mounted read-only, nodev, nosuid.
 if [ "$(id -u)" -ne 0 ]; then

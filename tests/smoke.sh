@@ -15,7 +15,8 @@ set -eu
 sqfs=$1
 launch_bin=$2
 core_probe=$3
-make_test_dos=$4
+alsa_plugin=$4
+make_test_dos=$5
 
 work=$(mktemp -d "${TEST_TMPDIR:-/tmp}/dos-extra-smoke.XXXXXX")
 noatime_mnt=""
@@ -199,6 +200,8 @@ save=$work/save
 mock_bin=$work/mock-bin
 mkdir -p "$content/dos" "$save" "$mock_bin"
 cp "$payloads/demo.dosz" "$content/dos/demo.dosz"
+chmod 0755 "$work"
+chmod -R a+rX "$rt1" "$rootfs" "$content" "$mock_bin"
 chmod -R a-w "$content"
 
 cat > "$mock_bin/gizlet" <<'EOF'
@@ -304,6 +307,7 @@ chmod 0755 "$probe_root/bin/busybox"
 ln -sf busybox "$probe_root/bin/sh"
 ln -sf busybox "$probe_root/bin/sleep"
 ln -sf busybox "$probe_root/bin/touch"
+ln -sf busybox "$probe_root/bin/grep"
 cat > "$probe_root/usr/bin/retroarch" <<'EOF'
 #!/bin/sh
 /bin/sleep 67 &
@@ -341,11 +345,26 @@ for cmd in /proc/[0-9]*/cmdline; do
     fi
 done
 
-step "Verify PipeWire environment variables and optional /run/pipewire ro bind mount"
+step "Verify privilege drop, ALSA plugin resolution via Runtime 1, and PipeWire env/mount"
+cp "$core_probe" "$probe_root/usr/bin/core_probe"
+chmod 0755 "$probe_root/usr/bin/core_probe"
+chmod -R a+rX "$probe_root"
+
+alsa_rt1=$work/alsa_rt1
+cp -a "$rt1" "$alsa_rt1"
+mkdir -p "$alsa_rt1/lib/alsa-lib"
+cp "$alsa_plugin" "$alsa_rt1/lib/alsa-lib/libasound_module_pcm_testpw.so"
+printf '\npcm.!default {\n    type testpw\n}\n' >> "$alsa_rt1/share/alsa/alsa.conf"
+chmod -R a+rX "$alsa_rt1"
+
 cat > "$probe_root/usr/bin/retroarch" <<'EOF'
 #!/bin/sh
 set -eu
+grep -E '^(Uid|Gid|NoNewPrivs|CapInh|CapPrm|CapEff|CapBnd|CapAmb):' /proc/self/status > /save/priv_probe.txt
 {
+    printf 'ALSA_CONFIG_DIR=%s\n' "${ALSA_CONFIG_DIR:-}"
+    printf 'ALSA_CONFIG_PATH=%s\n' "${ALSA_CONFIG_PATH:-}"
+    printf 'ALSA_PLUGIN_DIR=%s\n' "${ALSA_PLUGIN_DIR:-}"
     printf 'PIPEWIRE_RUNTIME_DIR=%s\n' "${PIPEWIRE_RUNTIME_DIR:-}"
     printf 'PIPEWIRE_CONFIG_DIR=%s\n' "${PIPEWIRE_CONFIG_DIR:-}"
     printf 'PIPEWIRE_MODULE_DIR=%s\n' "${PIPEWIRE_MODULE_DIR:-}"
@@ -367,14 +386,40 @@ set -eu
         printf 'PW_DIR=0\n'
     fi
 } > /save/pw_probe.txt
+[ ! -e /usr/lib/aarch64-linux-gnu/alsa-lib ] || { echo "unexpected container alsa-lib dir" >&2; exit 1; }
+/usr/bin/core_probe --alsa-default > /save/alsa_probe.out 2>&1
 EOF
 chmod 0755 "$probe_root/usr/bin/retroarch"
 
 pw_save_absent=$work/pw_save_absent
 mkdir -p "$pw_save_absent"
-GIZLET_RUNTIME_1="$rt1" \
+GIZLET_RUNTIME_1="$alsa_rt1" \
     GIZLET_RUNNER_ROOT="$probe_root" \
-    "$launch_bin" run --dir="$content" --entry="dos/demo.dosz" --save="$pw_save_absent" -- --core dosbox_pure
+    "$launch_bin" run --dir="$content" --entry="dos/demo.dosz" --save="$pw_save_absent" -- --core dosbox_pure || {
+    [ -f "$pw_save_absent/alsa_probe.out" ] && cat "$pw_save_absent/alsa_probe.out" >&2
+    fail "privilege/ALSA/PipeWire probe failed"
+}
+grep -Fxq 'ALSA_PLUGIN_DIR=/data/device/runtime/1/lib/alsa-lib' "$pw_save_absent/pw_probe.txt" || fail "missing ALSA_PLUGIN_DIR"
+grep -Fxq 'opened_from_rt1_alsa_plugin' "$pw_save_absent/alsa_plugin_marker.txt" || fail "ALSA default did not load Runtime 1 plugin"
+grep -Fxq 'OK alsa default opened' "$pw_save_absent/alsa_probe.out" || fail "core_probe --alsa-default did not succeed"
+grep -Eq '^NoNewPrivs:[[:space:]]+1$' "$pw_save_absent/priv_probe.txt" || { cat "$pw_save_absent/priv_probe.txt" >&2; fail "NoNewPrivs not set"; }
+for cap_field in CapInh CapPrm CapEff CapBnd CapAmb; do
+    grep -Eq "^${cap_field}:[[:space:]]+0000000000000000$" "$pw_save_absent/priv_probe.txt" || {
+        cat "$pw_save_absent/priv_probe.txt" >&2
+        fail "$cap_field was not cleared"
+    }
+done
+uid_map=$(awk '{print $1, $2, $3}' /proc/self/uid_map 2>/dev/null || echo "")
+if [ "$(id -u)" -eq 0 ] && [ "$uid_map" = "0 0 4294967295" ]; then
+    grep -Eq '^Uid:[[:space:]]+20001[[:space:]]+20001[[:space:]]+20001[[:space:]]+20001$' "$pw_save_absent/priv_probe.txt" || {
+        cat "$pw_save_absent/priv_probe.txt" >&2
+        fail "root path did not drop UID 0 to 20001"
+    }
+    grep -Eq '^Gid:[[:space:]]+20001[[:space:]]+20001[[:space:]]+20001[[:space:]]+20001$' "$pw_save_absent/priv_probe.txt" || {
+        cat "$pw_save_absent/priv_probe.txt" >&2
+        fail "root path did not drop GID 0 to 20001"
+    }
+fi
 grep -Fxq 'PIPEWIRE_RUNTIME_DIR=/run/pipewire' "$pw_save_absent/pw_probe.txt" || fail "missing PIPEWIRE_RUNTIME_DIR"
 grep -Fxq 'PIPEWIRE_CONFIG_DIR=/data/device/runtime/1/share/pipewire' "$pw_save_absent/pw_probe.txt" || fail "missing PIPEWIRE_CONFIG_DIR"
 grep -Fxq 'PIPEWIRE_MODULE_DIR=/data/device/runtime/1/lib/pipewire-0.3' "$pw_save_absent/pw_probe.txt" || fail "missing PIPEWIRE_MODULE_DIR"
@@ -387,7 +432,7 @@ if [ ! -e /run/pipewire ]; then
         printf 'ok\n' > /run/pipewire/probe-marker
         pw_save_present=$work/pw_save_present
         mkdir -p "$pw_save_present"
-        GIZLET_RUNTIME_1="$rt1" \
+        GIZLET_RUNTIME_1="$alsa_rt1" \
             GIZLET_RUNNER_ROOT="$probe_root" \
             "$launch_bin" run --dir="$content" --entry="dos/demo.dosz" --save="$pw_save_present" -- --core dosbox_pure
         grep -Fxq 'PW_DIR=1' "$pw_save_present/pw_probe.txt" || fail "expected /run/pipewire mounted when host has it"

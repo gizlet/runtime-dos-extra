@@ -1,5 +1,5 @@
 load("@gizlet_os//devops/bazel/debian:defs.bzl", "debian_rootfs")
-load(":defs.bzl", "core_build", "core_probe", "retroarch_build", "retroarch_launcher", "retroarch_runtime")
+load(":defs.bzl", "alsa_test_plugin", "core_build", "core_probe", "retroarch_build", "retroarch_launcher", "retroarch_runtime")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -95,6 +95,14 @@ core_probe(
     out = "core_probe.bin",
     root = ":build-root",
     src = "//src:core_probe.c",
+)
+
+alsa_test_plugin(
+    name = "alsa_test_plugin",
+    build_debs = "@forky_build//:debs",
+    out = "libasound_module_pcm_testpw.so",
+    root = ":build-root",
+    src = "//src:alsa_test_plugin.c",
 )
 
 retroarch_runtime(

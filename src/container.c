@@ -18,6 +18,7 @@ int run_retroarch_container(const RunConfig *cfg) {
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <grp.h>
 #include <limits.h>
 #include <linux/capability.h>
 #include <poll.h>
@@ -489,18 +490,61 @@ static int wait_status_to_code(int status) {
     return 1;
 }
 
-static void drop_child_caps(bool userns_mode) {
-    (void)prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
-    if (!userns_mode) return;
+static int chown_tree_depth(const char *path, uid_t uid, gid_t gid, int depth) {
+    if (depth > 16) return 0;
+    struct stat st;
+    if (lstat(path, &st) != 0) return -1;
+    if (lchown(path, uid, gid) != 0) return -1;
+    if (!S_ISDIR(st.st_mode)) return 0;
 
-    (void)prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0);
+    DIR *d = opendir(path);
+    if (!d) return -1;
+    struct dirent *ent;
+    int rc = 0;
+    while ((ent = readdir(d)) != NULL) {
+        if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0) continue;
+        char child[PATH_MAX];
+        if (!fmt_path(child, sizeof(child), "%s/%s", path, ent->d_name)) {
+            errno = ENAMETOOLONG;
+            rc = -1;
+            break;
+        }
+        if (chown_tree_depth(child, uid, gid, depth + 1) != 0) {
+            rc = -1;
+            break;
+        }
+    }
+    int saved = errno;
+    closedir(d);
+    if (rc != 0) errno = saved;
+    return rc;
+}
+
+static int drop_child_privileges(bool drop_host_root, uid_t target_uid, gid_t target_gid) {
+    if (prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) != 0 && errno != EINVAL) {
+        return -1;
+    }
     for (int cap = 0; cap < 64; cap++) {
-        (void)prctl(PR_CAPBSET_DROP, cap, 0, 0, 0);
+        if (prctl(PR_CAPBSET_DROP, cap, 0, 0, 0) != 0) {
+            if (errno == EINVAL || errno == EPERM) break;
+            return -1;
+        }
+    }
+    if (drop_host_root) {
+        if (setgroups(0, NULL) != 0) return -1;
+        if (setresgid(target_gid, target_gid, target_gid) != 0) return -1;
+        if (setresuid(target_uid, target_uid, target_uid) != 0) return -1;
+        if (getuid() == 0 || geteuid() == 0 || getgid() == 0 || getegid() == 0) {
+            errno = EPERM;
+            return -1;
+        }
     }
     struct __user_cap_header_struct hdr = {.version = _LINUX_CAPABILITY_VERSION_3, .pid = 0};
     struct __user_cap_data_struct data[2];
     memset(data, 0, sizeof(data));
-    (void)syscall(SYS_capset, &hdr, data);
+    if (syscall(SYS_capset, &hdr, data) != 0) return -1;
+    if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0) return -1;
+    return 0;
 }
 
 static bool find_runner_sqfs(char out[PATH_MAX]) {
@@ -866,6 +910,27 @@ static int run_pid1_supervisor(const SupervisorCtx *ctx) {
     prepare_save_dir();
     (void)mkdir_p("/tmp/retroarch-cache/mesa", 0755);
 
+    bool drop_host_root = (!ctx->userns_mode && geteuid() == 0);
+    uid_t target_uid = 0;
+    gid_t target_gid = 0;
+    if (drop_host_root) {
+        struct stat st;
+        if (stat(CONTAINER_SAVE_DIR, &st) == 0 && st.st_uid != 0) {
+            target_uid = st.st_uid;
+            target_gid = (st.st_gid != 0) ? st.st_gid : st.st_uid;
+        } else {
+            target_uid = 20001;
+            target_gid = 20001;
+        }
+        if (chown_tree_depth(CONTAINER_RA_RUN_DIR, target_uid, target_gid, 0) != 0 ||
+            chown_tree_depth("/tmp/retroarch-cache", target_uid, target_gid, 0) != 0 ||
+            chown_tree_depth(CONTAINER_SAVE_DIR, target_uid, target_gid, 0) != 0) {
+            fprintf(stderr, "launch: chown container writable dirs for uid %u: %s\n",
+                    (unsigned)target_uid, strerror(errno));
+            return 1;
+        }
+    }
+
     int pending = signal_monitor_wait(ctx->signals, 0);
     if (pending == SIGTERM || pending == SIGINT) {
         return 128 + pending;
@@ -880,7 +945,10 @@ static int run_pid1_supervisor(const SupervisorCtx *ctx) {
         signal_monitor_close(ctx->signals);
         (void)setpgid(0, 0);
         (void)prctl(PR_SET_PDEATHSIG, SIGTERM);
-        drop_child_caps(ctx->userns_mode);
+        if (drop_child_privileges(drop_host_root, target_uid, target_gid) != 0) {
+            fprintf(stderr, "launch: drop child privileges: %s\n", strerror(errno));
+            _exit(126);
+        }
         if (chdir(CONTAINER_SAVE_DIR) != 0) _exit(127);
 
         char content_entry[PATH_MAX];
@@ -919,12 +987,13 @@ static int run_pid1_supervisor(const SupervisorCtx *ctx) {
         envp[ec++] = "MESA_SHADER_CACHE_DIR=/tmp/retroarch-cache/mesa";
         envp[ec++] = "GIZLET_SAVE_DIR=" CONTAINER_SAVE_DIR;
         envp[ec++] = "GIZLET_RUNTIME_1=" CONTAINER_RUNTIME_1;
-        envp[ec++] = "LD_LIBRARY_PATH=" CONTAINER_RUNTIME_1 "/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu";
+        envp[ec++] = "LD_LIBRARY_PATH=" CONTAINER_RUNTIME_1 "/lib:" CONTAINER_RUNTIME_1 "/lib/alsa-lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu";
         envp[ec++] = "__EGL_VENDOR_LIBRARY_DIRS=" CONTAINER_RUNTIME_1 "/share/glvnd/egl_vendor.d";
         envp[ec++] = "LIBGL_DRIVERS_PATH=" CONTAINER_RUNTIME_1 "/lib/dri";
         envp[ec++] = "GBM_BACKENDS_PATH=" CONTAINER_RUNTIME_1 "/lib/gbm";
         envp[ec++] = "ALSA_CONFIG_DIR=" CONTAINER_RUNTIME_1 "/share/alsa";
         envp[ec++] = "ALSA_CONFIG_PATH=" CONTAINER_RUNTIME_1 "/share/alsa/alsa.conf";
+        envp[ec++] = "ALSA_PLUGIN_DIR=" CONTAINER_RUNTIME_1 "/lib/alsa-lib";
         envp[ec++] = "PIPEWIRE_RUNTIME_DIR=/run/pipewire";
         envp[ec++] = "PIPEWIRE_CONFIG_DIR=" CONTAINER_RUNTIME_1 "/share/pipewire";
         envp[ec++] = "PIPEWIRE_MODULE_DIR=" CONTAINER_RUNTIME_1 "/lib/pipewire-0.3";
