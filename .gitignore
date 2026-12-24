@@ -1,6 +1,9 @@
 dist/
-bazel-*
+target/
 build/
-.DS_Store
+.cache/
+*.gzl
+*.sqfs
+/bazel-*
 __pycache__/
-*.pyc
+.DS_Store

@@ -1,0 +1,408 @@
+{
+ "snapshot": "20261208T000000Z",
+ "sources": [
+  {
+   "files": [
+    {
+     "filename": "expat_2.11.0-2.debian.tar.xz",
+     "path": "pool/main/e/expat/expat_2.11.0-2.debian.tar.xz",
+     "sha256": "977704c1bc582ad0aba847aa2c78afa50bb30e3f62172de3065798996ace6f67",
+     "size": 15176
+    },
+    {
+     "filename": "expat_2.11.0-2.dsc",
+     "path": "pool/main/e/expat/expat_2.11.0-2.dsc",
+     "sha256": "cbbbdbec639a88d42326901157cfb8e63f0ddf4ecb53a29fd9b294c34fa6a8a6",
+     "size": 1977
+    },
+    {
+     "filename": "expat_2.11.0.orig.tar.gz",
+     "path": "pool/main/e/expat/expat_2.11.0.orig.tar.gz",
+     "sha256": "4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813",
+     "size": 8519306
+    }
+   ],
+   "name": "expat",
+   "version": "2.11.0-2"
+  },
+  {
+   "files": [
+    {
+     "filename": "fmtlib_12.2.1+ds1-1.debian.tar.xz",
+     "path": "pool/main/f/fmtlib/fmtlib_12.2.1+ds1-1.debian.tar.xz",
+     "sha256": "54f0fa8b19c45c8635d09c59c529c5fb5b88ca0fcab13d81fcbec6826dbd2ec0",
+     "size": 9616
+    },
+    {
+     "filename": "fmtlib_12.2.1+ds1-1.dsc",
+     "path": "pool/main/f/fmtlib/fmtlib_12.2.1+ds1-1.dsc",
+     "sha256": "43f653f1f9833b01d2083d1401b6295900e405993e121a3934f12e1453d17fd6",
+     "size": 1543
+    },
+    {
+     "filename": "fmtlib_12.2.1+ds1.orig.tar.xz",
+     "path": "pool/main/f/fmtlib/fmtlib_12.2.1+ds1.orig.tar.xz",
+     "sha256": "12b45e6c01f57963fda6af853067216a6225671b18729ada86ea068844e31365",
+     "size": 291004
+    }
+   ],
+   "name": "fmtlib",
+   "version": "12.2.1+ds1-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "glibc_2.43-8.debian.tar.xz",
+     "path": "pool/main/g/glibc/glibc_2.43-8.debian.tar.xz",
+     "sha256": "740abf6034b089f8c877b7128aad2ad796e3412387e01104bda82aedbeab9374",
+     "size": 530076
+    },
+    {
+     "filename": "glibc_2.43-8.dsc",
+     "path": "pool/main/g/glibc/glibc_2.43-8.dsc",
+     "sha256": "74a1b46d91067a4ddd88af9842b1de74be59729e012df95533d32521b0562980",
+     "size": 8571
+    },
+    {
+     "filename": "glibc_2.43.orig.tar.xz",
+     "path": "pool/main/g/glibc/glibc_2.43.orig.tar.xz",
+     "sha256": "b8f0d50a7d4255658efe1f608cacdc4be82bb3c009875626df5968cc64c58880",
+     "size": 21553420
+    }
+   ],
+   "name": "glibc",
+   "version": "2.43-8"
+  },
+  {
+   "files": [
+    {
+     "filename": "icu_78.3-2.debian.tar.xz",
+     "path": "pool/main/i/icu/icu_78.3-2.debian.tar.xz",
+     "sha256": "877a79360e0735d85042d87d4355cd4702428054fb197b7525b803af9b156016",
+     "size": 64904
+    },
+    {
+     "filename": "icu_78.3-2.dsc",
+     "path": "pool/main/i/icu/icu_78.3-2.dsc",
+     "sha256": "5f6008601b0b82bca0375c90b92e26806875a7851acae4896baba52918ee75e1",
+     "size": 2236
+    },
+    {
+     "filename": "icu_78.3.orig.tar.gz",
+     "path": "pool/main/i/icu/icu_78.3.orig.tar.gz",
+     "sha256": "3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0",
+     "size": 27977255
+    },
+    {
+     "filename": "icu_78.3.orig.tar.gz.asc",
+     "path": "pool/main/i/icu/icu_78.3.orig.tar.gz.asc",
+     "sha256": "a0ae1632af13549a5e8b934eaa4ffc972f32b4a58d0c5d15ba43d8c161551ebc",
+     "size": 228
+    }
+   ],
+   "name": "icu",
+   "version": "78.3-2"
+  },
+  {
+   "files": [
+    {
+     "filename": "lhasa_0.5.0-1.debian.tar.xz",
+     "path": "pool/main/l/lhasa/lhasa_0.5.0-1.debian.tar.xz",
+     "sha256": "a221f3b9f3da2db222a150d165d9743ec29a5a176ee99f26e2afe2208c545191",
+     "size": 4316
+    },
+    {
+     "filename": "lhasa_0.5.0-1.dsc",
+     "path": "pool/main/l/lhasa/lhasa_0.5.0-1.dsc",
+     "sha256": "6435957a935f7b21232157f8b8d02513ca8c3120dd7cfed2bdde0fa618f135e8",
+     "size": 1972
+    },
+    {
+     "filename": "lhasa_0.5.0.orig.tar.xz",
+     "path": "pool/main/l/lhasa/lhasa_0.5.0.orig.tar.xz",
+     "sha256": "41db4381bfcfdd0578ce12018bcfe724e8ed5180ff738786dd090884b01bc8e9",
+     "size": 2261308
+    }
+   ],
+   "name": "lhasa",
+   "version": "0.5.0-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libinih_63-1.debian.tar.xz",
+     "path": "pool/main/libi/libinih/libinih_63-1.debian.tar.xz",
+     "sha256": "cbfc586475b10195c41d132e5b7cc5b935353ad8485720b0adfff1d56a0f3fc9",
+     "size": 9580
+    },
+    {
+     "filename": "libinih_63-1.dsc",
+     "path": "pool/main/libi/libinih/libinih_63-1.dsc",
+     "sha256": "c60a248deb506469a4250139413cf733e718b5b4632cf07b0f2f06fab2535021",
+     "size": 2031
+    },
+    {
+     "filename": "libinih_63.orig.tar.gz",
+     "path": "pool/main/libi/libinih/libinih_63.orig.tar.gz",
+     "sha256": "5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963",
+     "size": 23021
+    }
+   ],
+   "name": "libinih",
+   "version": "63-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libretro-core-info_1.20.0-1.debian.tar.xz",
+     "path": "pool/main/libr/libretro-core-info/libretro-core-info_1.20.0-1.debian.tar.xz",
+     "sha256": "83efccc8e4836b8c52ca23fef41bca87fad9643503e98ba2a573ac1069d1bda3",
+     "size": 2132
+    },
+    {
+     "filename": "libretro-core-info_1.20.0-1.dsc",
+     "path": "pool/main/libr/libretro-core-info/libretro-core-info_1.20.0-1.dsc",
+     "sha256": "2bf3466a0d2c0012414e52154fe0c550366bad0ada6f95f41ff65bf273f01f64",
+     "size": 1424
+    },
+    {
+     "filename": "libretro-core-info_1.20.0.orig.tar.gz",
+     "path": "pool/main/libr/libretro-core-info/libretro-core-info_1.20.0.orig.tar.gz",
+     "sha256": "78bb4c1c625bddd5a4fdd0a224d4feab4ae6b7f7e112e24d7d313c5d80ec216c",
+     "size": 91536
+    }
+   ],
+   "name": "libretro-core-info",
+   "version": "1.20.0-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libsndfile_1.2.2-4.debian.tar.xz",
+     "path": "pool/main/libs/libsndfile/libsndfile_1.2.2-4.debian.tar.xz",
+     "sha256": "00796f90a34180460edf45b4d6930a004238136bd08c85b4a4c704fc30634a84",
+     "size": 29760
+    },
+    {
+     "filename": "libsndfile_1.2.2-4.dsc",
+     "path": "pool/main/libs/libsndfile/libsndfile_1.2.2-4.dsc",
+     "sha256": "582a7b9cd2f7c0ada8bbbf9787e8f11d2e5778d065bb1c13644e44cdd878af83",
+     "size": 2484
+    },
+    {
+     "filename": "libsndfile_1.2.2.orig.tar.gz",
+     "path": "pool/main/libs/libsndfile/libsndfile_1.2.2.orig.tar.gz",
+     "sha256": "ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121",
+     "size": 684875
+    }
+   ],
+   "name": "libsndfile",
+   "version": "1.2.2-4"
+  },
+  {
+   "files": [
+    {
+     "filename": "libvorbis_1.3.7-3.debian.tar.xz",
+     "path": "pool/main/libv/libvorbis/libvorbis_1.3.7-3.debian.tar.xz",
+     "sha256": "e6bd6b3ba76c784dffddd4e4f531a4e2d249dfef4c64bc4b262d27a0945268ed",
+     "size": 11792
+    },
+    {
+     "filename": "libvorbis_1.3.7-3.dsc",
+     "path": "pool/main/libv/libvorbis/libvorbis_1.3.7-3.dsc",
+     "sha256": "14666d60addd93c86bbbf573ef3fbc9f17818235473514c026652073ed1b550b",
+     "size": 2356
+    },
+    {
+     "filename": "libvorbis_1.3.7.orig.tar.gz",
+     "path": "pool/main/libv/libvorbis/libvorbis_1.3.7.orig.tar.gz",
+     "sha256": "0e982409a9c3fc82ee06e08205b1355e5c6aa4c36bca58146ef399621b0ce5ab",
+     "size": 1658963
+    }
+   ],
+   "name": "libvorbis",
+   "version": "1.3.7-3"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxkbcommon_1.13.1-1.debian.tar.xz",
+     "path": "pool/main/libx/libxkbcommon/libxkbcommon_1.13.1-1.debian.tar.xz",
+     "sha256": "7fd4bf7ebfc4c0c8f5bf75b59f9ad8c697618f07ed52feff135113c4ab2d56c9",
+     "size": 8628
+    },
+    {
+     "filename": "libxkbcommon_1.13.1-1.dsc",
+     "path": "pool/main/libx/libxkbcommon/libxkbcommon_1.13.1-1.dsc",
+     "sha256": "c91012642eaa49c35e630be3be1cc56b96d25eeb20a06dbe4bdbf529c19e7913",
+     "size": 2812
+    },
+    {
+     "filename": "libxkbcommon_1.13.1.orig.tar.gz",
+     "path": "pool/main/libx/libxkbcommon/libxkbcommon_1.13.1.orig.tar.gz",
+     "sha256": "6802621c81b674e468d2346a8f6d9a48ba5c154b72434a1c9e1a3eaa29f36fb5",
+     "size": 1234757
+    }
+   ],
+   "name": "libxkbcommon",
+   "version": "1.13.1-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxmp_4.7.4-1.debian.tar.xz",
+     "path": "pool/main/libx/libxmp/libxmp_4.7.4-1.debian.tar.xz",
+     "sha256": "abe9d3824313c44831b59f120ddd937c08ab45b63c9086a922fcbb3aabdf3577",
+     "size": 5888
+    },
+    {
+     "filename": "libxmp_4.7.4-1.dsc",
+     "path": "pool/main/libx/libxmp/libxmp_4.7.4-1.dsc",
+     "sha256": "e802ced946a845b0fcfaf0d884aea23379caa386b2ca3af7959034e75e60e35d",
+     "size": 1912
+    },
+    {
+     "filename": "libxmp_4.7.4.orig.tar.gz",
+     "path": "pool/main/libx/libxmp/libxmp_4.7.4.orig.tar.gz",
+     "sha256": "a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9",
+     "size": 858950
+    }
+   ],
+   "name": "libxmp",
+   "version": "4.7.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "pixman_0.46.4-1.diff.gz",
+     "path": "pool/main/p/pixman/pixman_0.46.4-1.diff.gz",
+     "sha256": "6e642aa9ca3c9e36d66ac3680a7b63daa73991f8e04429be45841109ddd996b4",
+     "size": 9639
+    },
+    {
+     "filename": "pixman_0.46.4-1.dsc",
+     "path": "pool/main/p/pixman/pixman_0.46.4-1.dsc",
+     "sha256": "cb83e2f57bff31103db1d6248cacf07862cf060fcbd651b03bdd4cafb61df62c",
+     "size": 2019
+    },
+    {
+     "filename": "pixman_0.46.4.orig.tar.gz",
+     "path": "pool/main/p/pixman/pixman_0.46.4.orig.tar.gz",
+     "sha256": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+     "size": 827198
+    }
+   ],
+   "name": "pixman",
+   "version": "0.46.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "retroarch_1.22.2+dfsg-3.debian.tar.xz",
+     "path": "pool/main/r/retroarch/retroarch_1.22.2+dfsg-3.debian.tar.xz",
+     "sha256": "94bf148ee5ebe5b5a4361f38837e1a631150d97f1da52e21541c2416a51db00a",
+     "size": 28632
+    },
+    {
+     "filename": "retroarch_1.22.2+dfsg-3.dsc",
+     "path": "pool/main/r/retroarch/retroarch_1.22.2+dfsg-3.dsc",
+     "sha256": "42f174180bbe41f942b5e7a0989ca13ee2a9f9b0cd3336708a6fefe6e160dcaf",
+     "size": 2721
+    },
+    {
+     "filename": "retroarch_1.22.2+dfsg.orig.tar.xz",
+     "path": "pool/main/r/retroarch/retroarch_1.22.2+dfsg.orig.tar.xz",
+     "sha256": "5144c48eab7056367e73311a432309bd0f4efa9b964f3ef80d07648e6605655c",
+     "size": 12152700
+    }
+   ],
+   "name": "retroarch",
+   "version": "1.22.2+dfsg-3"
+  },
+  {
+   "files": [
+    {
+     "filename": "speexdsp_1.2.1-4.debian.tar.xz",
+     "path": "pool/main/s/speexdsp/speexdsp_1.2.1-4.debian.tar.xz",
+     "sha256": "a7f57a1926724a5ceb63c6b0f67368d9ab0bb95cd1b2ceeb5ec941f6d9c5a7e7",
+     "size": 5284
+    },
+    {
+     "filename": "speexdsp_1.2.1-4.dsc",
+     "path": "pool/main/s/speexdsp/speexdsp_1.2.1-4.dsc",
+     "sha256": "375fa799487bc4fafc2713329280231a4a0f923dc7c1f51f7e56e78cd72fbf42",
+     "size": 2306
+    },
+    {
+     "filename": "speexdsp_1.2.1.orig.tar.gz",
+     "path": "pool/main/s/speexdsp/speexdsp_1.2.1.orig.tar.gz",
+     "sha256": "8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d",
+     "size": 922584
+    },
+    {
+     "filename": "speexdsp_1.2.1.orig.tar.gz.asc",
+     "path": "pool/main/s/speexdsp/speexdsp_1.2.1.orig.tar.gz.asc",
+     "sha256": "e5796f1492587b8cfcb835b6410701e7273208b04c224b6c73aaf9d06f4cea92",
+     "size": 488
+    }
+   ],
+   "name": "speexdsp",
+   "version": "1.2.1-4"
+  },
+  {
+   "files": [
+    {
+     "filename": "xkeyboard-config_2.48-1.debian.tar.xz",
+     "path": "pool/main/x/xkeyboard-config/xkeyboard-config_2.48-1.debian.tar.xz",
+     "sha256": "5a611277c6570a97b65f9175c48bf653fcb9074e5feb2670824cbf514e1816d9",
+     "size": 16660
+    },
+    {
+     "filename": "xkeyboard-config_2.48-1.dsc",
+     "path": "pool/main/x/xkeyboard-config/xkeyboard-config_2.48-1.dsc",
+     "sha256": "027c798c744abf31bd1cf9215121acf6a42b703c25ef135dadfdafac98608090",
+     "size": 2437
+    },
+    {
+     "filename": "xkeyboard-config_2.48.orig.tar.xz",
+     "path": "pool/main/x/xkeyboard-config/xkeyboard-config_2.48.orig.tar.xz",
+     "sha256": "b77041324f0109f77161ee43743fe04baa485866af8460d31e476ad3f7648fd5",
+     "size": 953316
+    },
+    {
+     "filename": "xkeyboard-config_2.48.orig.tar.xz.asc",
+     "path": "pool/main/x/xkeyboard-config/xkeyboard-config_2.48.orig.tar.xz.asc",
+     "sha256": "8e16b08c27882915b7656d81dd9f196c673d280265071752e18ae4e5f51fef24",
+     "size": 488
+    }
+   ],
+   "name": "xkeyboard-config",
+   "version": "2.48-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "xxhash_0.8.3-2.debian.tar.xz",
+     "path": "pool/main/x/xxhash/xxhash_0.8.3-2.debian.tar.xz",
+     "sha256": "13824bfb2b2367225dfe3090d0ae050614f1c470a47db7232a2e9d4b2b14ad31",
+     "size": 5144
+    },
+    {
+     "filename": "xxhash_0.8.3-2.dsc",
+     "path": "pool/main/x/xxhash/xxhash_0.8.3-2.dsc",
+     "sha256": "9d1f7aaace7871fbdb8775d756c6eaca84e6ad5d8e9c6ac465b7e0adc06ff90c",
+     "size": 1969
+    },
+    {
+     "filename": "xxhash_0.8.3.orig.tar.gz",
+     "path": "pool/main/x/xxhash/xxhash_0.8.3.orig.tar.gz",
+     "sha256": "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80",
+     "size": 1147630
+    }
+   ],
+   "name": "xxhash",
+   "version": "0.8.3-2"
+  }
+ ],
+ "suite": "forky"
+}

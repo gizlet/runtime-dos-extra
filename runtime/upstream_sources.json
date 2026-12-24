@@ -1,0 +1,104 @@
+{
+  "upstreams": [
+    {
+      "name": "dosbox-pure",
+      "repo": "https://github.com/schellingb/dosbox-pure",
+      "version": "1.0-preview6",
+      "bazel_repo": "dosbox_pure_src",
+      "filename": "dosbox-pure-1.0-preview6.tar.gz",
+      "url": "https://github.com/schellingb/dosbox-pure/archive/refs/tags/1.0-preview6.tar.gz",
+      "sha256": "ce07149f598a3fd2768ab6e2af2f928947acbd4ea69d815c53aef5e3932929bf",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "name": "easyrpg-player",
+      "repo": "https://github.com/EasyRPG/Player",
+      "version": "0.8.2",
+      "bazel_repo": "easyrpg_player_src",
+      "filename": "easyrpg-player-0.8.2.tar.gz",
+      "url": "https://github.com/EasyRPG/Player/archive/refs/tags/0.8.2.tar.gz",
+      "sha256": "6f3eaddc9a339333ab18b767d9f10b62686461d6b3c223286c7003725362036a",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "easyrpg-liblcf",
+      "repo": "https://github.com/EasyRPG/liblcf",
+      "version": "0.8.2",
+      "bazel_repo": "easyrpg_liblcf_src",
+      "filename": "easyrpg-liblcf-0.8.2.tar.gz",
+      "url": "https://github.com/EasyRPG/liblcf/archive/refs/tags/0.8.2.tar.gz",
+      "sha256": "c60f75873eef173d8fb99316c24b936c81cd4ad12093f8fb0a4539d9a379c220",
+      "license": "MIT"
+    },
+    {
+      "name": "libretro-common",
+      "repo": "https://github.com/libretro/libretro-common",
+      "version": "ae22debd425c",
+      "bazel_repo": "easyrpg_libretro_common_src",
+      "filename": "libretro-common-ae22debd.tar.gz",
+      "url": "https://github.com/libretro/libretro-common/archive/ae22debd425c33fe355ac2e51d9a140d7e8b3fa6.tar.gz",
+      "sha256": "fd8775b3aad3d2a00e8ecc073cfc4d82bd43619ce75c639b93f60950fb6c1e36",
+      "license": "MIT"
+    },
+    {
+      "name": "tyrquake",
+      "repo": "https://github.com/libretro/tyrquake",
+      "version": "6ece21d7ba14",
+      "bazel_repo": "tyrquake_src",
+      "filename": "tyrquake-6ece21d7.tar.gz",
+      "url": "https://github.com/libretro/tyrquake/archive/6ece21d7ba140cf634a8db44faa3c92e89227342.tar.gz",
+      "sha256": "f52f66827117858a2817a3319b6d4ec236e9665d951cf29f04ae50d140fb43f2",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "name": "ecwolf",
+      "repo": "https://github.com/libretro/ecwolf",
+      "version": "0cccd9a85d7f",
+      "bazel_repo": "ecwolf_src",
+      "filename": "ecwolf-0cccd9a8.tar.gz",
+      "url": "https://github.com/libretro/ecwolf/archive/0cccd9a85d7ffa33fb695691a8a5db246606518c.tar.gz",
+      "sha256": "eda0719e0d93abea3667e658764cbab21c9f370c5f6e1166c31f39fe00c3e246",
+      "license": "GPL-2.0-or-later, BSD-3-Clause"
+    },
+    {
+      "name": "nxengine-libretro",
+      "repo": "https://github.com/libretro/nxengine-libretro",
+      "version": "fd1c0686f8b4",
+      "bazel_repo": "nxengine_src",
+      "filename": "nxengine-fd1c0686.tar.gz",
+      "url": "https://github.com/libretro/nxengine-libretro/archive/fd1c0686f8b4c0aea9b5addbc077e3ad7da23bb7.tar.gz",
+      "sha256": "81aa24816218c2fa0ddd0f429aa20e663ed903ff573633be8bc5bc812eeb38b7",
+      "license": "GPL-3.0-only"
+    },
+    {
+      "name": "cannonball",
+      "repo": "https://github.com/libretro/cannonball",
+      "version": "2e3aa8b7cc44",
+      "bazel_repo": "cannonball_src",
+      "filename": "cannonball-2e3aa8b7.tar.gz",
+      "url": "https://github.com/libretro/cannonball/archive/2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc.tar.gz",
+      "sha256": "a8418328ff964a6b24c2ae1f0c69738f429f38c0a3664bb8caa6eaa308324ae0",
+      "license": "Non-Commercial"
+    },
+    {
+      "name": "dinothawr",
+      "repo": "https://github.com/libretro/Dinothawr",
+      "version": "62d3e1ecf85f",
+      "bazel_repo": "dinothawr_src",
+      "filename": "dinothawr-62d3e1ec.tar.gz",
+      "url": "https://github.com/libretro/Dinothawr/archive/62d3e1ecf85f0feea01cad6809a80303a87e8a28.tar.gz",
+      "sha256": "aad5b5071132f3c9ad3ce1497964cc5e1d87af31333b54c80c089b178906189e",
+      "license": "Non-Commercial"
+    },
+    {
+      "name": "xrick-libretro",
+      "repo": "https://github.com/libretro/xrick-libretro",
+      "version": "fcfde3623a04",
+      "bazel_repo": "xrick_src",
+      "filename": "xrick-fcfde362.tar.gz",
+      "url": "https://github.com/libretro/xrick-libretro/archive/fcfde3623a04b4e986548e06d46630fcd0bd1e18.tar.gz",
+      "sha256": "c0cbf18280dce745b6a726cc2cc7ee72391952608301662460f5938aa38a1389",
+      "license": "Non-Commercial (GPL-spirit)"
+    }
+  ]
+}
