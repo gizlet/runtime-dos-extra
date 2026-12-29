@@ -1,6 +1,6 @@
 id = "io.gizlet.runtime-dos-extra"
 name = "DOS & Extra Engines Runtime"
-version = "0.1.0"
+version = "0.1.1"
 kind = "runtime"
 description = "Shared RetroArch 1.22.2 runtime with DOSBox Pure, EasyRPG Player, TyrQuake, ECWolf, NXEngine, Cannonball, Dinothawr and XRick for Gizlet OS, reusing Runtime 1."
 color = "#3B4A5A"
