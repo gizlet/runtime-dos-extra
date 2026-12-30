@@ -206,6 +206,8 @@ def _retroarch_runtime_impl(ctx):
     }
     for deb in ctx.files.runtime_debs:
         inputs[deb] = "debs/" + deb.basename
+    for asset in ctx.files.rgui_fonts:
+        inputs[asset] = "assets/" + asset.basename
     for core_tar in ctx.files.cores:
         inputs[core_tar] = "cores/" + core_tar.basename
     krun_action(
@@ -226,6 +228,7 @@ retroarch_runtime = rule(
     implementation = _retroarch_runtime_impl,
     attrs = KRUN_ATTRS | {
         "runtime_debs": attr.label(mandatory = True, allow_files = [".deb"]),
+        "rgui_fonts": attr.label(mandatory = True, allow_files = True),
         "retroarch": attr.label(mandatory = True, allow_single_file = True),
         "cores": attr.label_list(mandatory = True, allow_files = [".tar.gz"]),
         "launcher": attr.label(mandatory = True, allow_single_file = True),

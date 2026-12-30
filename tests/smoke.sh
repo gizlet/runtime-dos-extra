@@ -70,6 +70,21 @@ forbidden=$(find "$rootfs" \( \( -type f -o -type l \) \( \
 absolute=$(find "$rootfs" -type l -lname '/*')
 [ -z "$absolute" ] || fail "absolute symlinks in runtime.sqfs: $absolute"
 
+[ -s "$rootfs/usr/share/doc/retroarch-assets/copyright" ] || fail "missing retroarch-assets copyright"
+for font_bin in \
+    bitmap10x10_eng.bin bitmap10x10_chn.bin bitmap10x10_jpn.bin \
+    bitmap10x10_kor.bin bitmap10x10_rus.bin bitmap6x10_eng.bin bitmap6x10_lse.bin; do
+    f="$rootfs/usr/share/libretro/assets/rgui/font/$font_bin"
+    [ -s "$f" ] || fail "missing RGUI bitmap font $font_bin"
+    magic=$(head -c 6 "$f")
+    [ "$magic" = "#RZIPv" ] || fail "unexpected RGUI font header in $font_bin: $magic"
+done
+for font_txt in bitmap10x10_chn.txt bitmap10x10_jpn.txt bitmap10x10_kor.txt; do
+    [ -s "$rootfs/usr/share/libretro/assets/rgui/font/$font_txt" ] || fail "missing RGUI font notice $font_txt"
+done
+grep -Fxq 'assets_directory = "/usr/share/libretro/assets"' "$rootfs/usr/share/gizlet-retroarch/gizlet.cfg" || \
+    fail "gizlet.cfg missing assets_directory"
+
 step "Assemble Runtime 1 fixture and extract qemu-aarch64 from forky debs"
 rt1_unpack=$work/rt1_unpack
 rt1=$work/rt1
@@ -261,6 +276,7 @@ PATH="$mock_bin:$PATH" \
     GIZLET_RUNTIME_1="$rt1" \
     GIZLET_RUNNER_ROOT="$rootfs" \
     GIZLET_APP_ID="io.test.dos" \
+    GIZLET_LANG="zh-CN" \
     "$launch_bin" run \
         --dir="$content" \
         --entry="dos/demo.dosz" \
@@ -296,6 +312,18 @@ grep -Fq 'Appending config: "/save/headless.cfg"' "$save/logs/retroarch.log" || 
     fail "E2E did not load headless.cfg"
 }
 ! grep -Fq 'Failed to append config' "$save/logs/retroarch.log" || fail "Failed to append config in E2E log"
+! grep -Eiq 'missing.*rgui|rgui.*missing|缺少.*rgui' "$save/logs/retroarch.log" || {
+    cat "$save/logs/retroarch.log" >&2
+    fail "E2E reported missing RGUI fonts"
+}
+grep -Fxq 'assets_directory = "/usr/share/libretro/assets"' "$save/retroarch.cfg" || {
+    grep -E 'assets_directory|user_language' "$save/retroarch.cfg" >&2 || true
+    fail "E2E did not persist assets_directory"
+}
+grep -Fxq 'user_language = "12"' "$save/retroarch.cfg" || {
+    grep -E 'assets_directory|user_language' "$save/retroarch.cfg" >&2 || true
+    fail "E2E did not persist user_language = 12"
+}
 [ "$(find "$content" -type f | wc -l)" -eq 1 ] || fail "content dir was mutated!"
 
 step "Verify SIGTERM forwarding and child cleanup in bin/launch"
@@ -369,6 +397,7 @@ grep -E '^(Uid|Gid|NoNewPrivs|CapInh|CapPrm|CapEff|CapBnd|CapAmb):' /proc/self/s
     printf 'PIPEWIRE_CONFIG_DIR=%s\n' "${PIPEWIRE_CONFIG_DIR:-}"
     printf 'PIPEWIRE_MODULE_DIR=%s\n' "${PIPEWIRE_MODULE_DIR:-}"
     printf 'SPA_PLUGIN_DIR=%s\n' "${SPA_PLUGIN_DIR:-}"
+    /bin/grep -E '^(user_language|video_font_path) =' /run/retroarch/launch.cfg || true
     if [ -d /run/pipewire ]; then
         printf 'PW_DIR=1\n'
         [ -f /run/pipewire/probe-marker ] && printf 'PW_MARKER=1\n' || printf 'PW_MARKER=0\n'
@@ -392,13 +421,19 @@ EOF
 chmod 0755 "$probe_root/usr/bin/retroarch"
 
 pw_save_absent=$work/pw_save_absent
-mkdir -p "$pw_save_absent"
+mkdir -p "$pw_save_absent" "$alsa_rt1/share/fonts"
+printf 'placeholder-ttf\n' > "$alsa_rt1/share/fonts/GizletSans-Regular.ttf"
+chmod 0644 "$alsa_rt1/share/fonts/GizletSans-Regular.ttf"
 GIZLET_RUNTIME_1="$alsa_rt1" \
     GIZLET_RUNNER_ROOT="$probe_root" \
+    GIZLET_LANG="zh-CN" \
     "$launch_bin" run --dir="$content" --entry="dos/demo.dosz" --save="$pw_save_absent" -- --core dosbox_pure || {
     [ -f "$pw_save_absent/alsa_probe.out" ] && cat "$pw_save_absent/alsa_probe.out" >&2
     fail "privilege/ALSA/PipeWire probe failed"
 }
+rm -rf "$alsa_rt1/share/fonts"
+grep -Fxq 'user_language = "12"' "$pw_save_absent/pw_probe.txt" || fail "missing user_language = 12 in launch.cfg"
+grep -Fxq 'video_font_path = "/data/device/runtime/1/share/fonts/GizletSans-Regular.ttf"' "$pw_save_absent/pw_probe.txt" || fail "missing video_font_path in launch.cfg"
 grep -Fxq 'ALSA_PLUGIN_DIR=/data/device/runtime/1/lib/alsa-lib' "$pw_save_absent/pw_probe.txt" || fail "missing ALSA_PLUGIN_DIR"
 grep -Fxq 'opened_from_rt1_alsa_plugin' "$pw_save_absent/alsa_plugin_marker.txt" || fail "ALSA default did not load Runtime 1 plugin"
 grep -Fxq 'OK alsa default opened' "$pw_save_absent/alsa_probe.out" || fail "core_probe --alsa-default did not succeed"

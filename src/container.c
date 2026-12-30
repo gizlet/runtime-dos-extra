@@ -842,8 +842,20 @@ static int run_pid1_supervisor(const SupervisorCtx *ctx) {
         fprintf(stderr, "launch: mkdir %s: %s\n", staging_ra, strerror(errno));
         return 1;
     }
+    char rt1_osd_font[PATH_MAX];
+    const char *osd_font_path = NULL;
+    if (fmt_path(rt1_osd_font, sizeof(rt1_osd_font),
+                 "%s/share/fonts/GizletSans-Regular.ttf", ctx->runtime_1) &&
+        is_reg(rt1_osd_font)) {
+        osd_font_path = CONTAINER_RUNTIME_1 "/share/fonts/GizletSans-Regular.ttf";
+    }
+    RetroArchLaunchOpts launch_opts = {
+        .browse_dir = CONTAINER_CONTENT_DIR,
+        .gizlet_lang = ctx->cfg->env.lang,
+        .osd_font_path = osd_font_path,
+    };
     char err[512];
-    if (write_retroarch_input_cfg(ctx->input_sh, staging_ra, CONTAINER_CONTENT_DIR, err, sizeof(err)) != 0) {
+    if (write_retroarch_input_cfg(ctx->input_sh, staging_ra, &launch_opts, err, sizeof(err)) != 0) {
         fprintf(stderr, "launch: %s\n", err);
         return 1;
     }
