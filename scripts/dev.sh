@@ -61,7 +61,7 @@ case ${1:-} in
             exit 2
         fi
         # shellcheck disable=SC2086
-        "$bazel" build //runtime:launcher //runtime:runtime $UPSTREAM_TARGETS
+        "$bazel" build //runtime:launcher //runtime:runtime @rgui_fonts//:files $UPSTREAM_TARGETS
         mkdir -p "$dist" "$dist/sources"
         staging=$(mktemp -d)
         docs_tmp=$(mktemp -d)
@@ -77,6 +77,7 @@ case ${1:-} in
         "$python" scripts/notice.py \
             runtime/sources.lock.json \
             runtime/upstream_sources.json \
+            runtime/rgui_fonts.lock.json \
             "$docs_tmp/usr/share/doc" \
             "$version" \
             "$staging/NOTICE.md"
@@ -86,14 +87,16 @@ case ${1:-} in
 
         execroot=$("$bazel" info execution_root)
         upstream_files=""
-        for tgt in $UPSTREAM_TARGETS; do
-            rel=$("$bazel" cquery --output=files "$tgt" | head -n 1)
-            upstream_files="$upstream_files $execroot/$rel"
+        for tgt in $UPSTREAM_TARGETS @rgui_fonts//:files; do
+            for rel in $("$bazel" cquery --output=files "$tgt"); do
+                upstream_files="$upstream_files $execroot/$rel"
+            done
         done
         # shellcheck disable=SC2086
         "$python" scripts/sources.py \
             runtime/sources.lock.json \
             runtime/upstream_sources.json \
+            runtime/rgui_fonts.lock.json \
             "$version" \
             "$dist/sources/io.gizlet.runtime-dos-extra-$version-source.tar" \
             $upstream_files

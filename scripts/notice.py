@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes NOTICE.md for io.gizlet.runtime-dos-extra from lockfiles and runtime docs.
 
-Usage: notice.py SOURCES_LOCK UPSTREAM_SOURCES DOC_DIR VERSION OUTPUT_MD
+Usage: notice.py SOURCES_LOCK UPSTREAM_SOURCES RGUI_FONTS_LOCK DOC_DIR VERSION OUTPUT_MD
 """
 
 import json
@@ -24,14 +24,16 @@ def licenses(doc_dir: Path, package: str) -> str:
 
 
 def main() -> None:
-    if len(sys.argv) != 6:
-        sys.exit(f"usage: {sys.argv[0]} SOURCES_LOCK UPSTREAM_SOURCES DOC_DIR VERSION OUTPUT_MD")
+    if len(sys.argv) != 7:
+        sys.exit(f"usage: {sys.argv[0]} SOURCES_LOCK UPSTREAM_SOURCES RGUI_FONTS_LOCK DOC_DIR VERSION OUTPUT_MD")
 
-    sources_lock_path, upstream_path, doc_dir, version, output = (
-        Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], Path(sys.argv[5])
+    sources_lock_path, upstream_path, rgui_fonts_path, doc_dir, version, output = (
+        Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]),
+        Path(sys.argv[4]), sys.argv[5], Path(sys.argv[6]),
     )
     lock = json.loads(sources_lock_path.read_text(encoding="utf-8"))
     upstreams = json.loads(upstream_path.read_text(encoding="utf-8"))["upstreams"]
+    rgui_fonts = json.loads(rgui_fonts_path.read_text(encoding="utf-8"))
     snapshot = lock["snapshot"]
     sources = lock["sources"]
     release = f"https://github.com/gizlet/runtime-dos-extra/releases/tag/v{version}"
@@ -59,7 +61,8 @@ def main() -> None:
         "## Corresponding source",
         "",
         f"The complete corresponding source is attached to {release} as",
-        f"`io.gizlet.runtime-dos-extra-{version}-source.tar`: every upstream core tarball and",
+        f"`io.gizlet.runtime-dos-extra-{version}-source.tar`: every upstream core tarball,",
+        "the pinned `retroarch-assets` RGUI bitmap fonts and notices, and every",
         "Debian source package listed below (including `retroarch`, all 8 cores, `liblcf`,",
         "`libretro-common`, all shipped runtime libraries, and `glibc` for static `bin/launch`)",
         "together with this repository's packaging scripts, C runner sources, and Bazel/Debian",
@@ -72,6 +75,10 @@ def main() -> None:
     ]
     for item in upstreams:
         lines.append(f"| {item['name']} | `{item['version']}` | {item['license']} | {item['repo']} |")
+    lines.append(
+        f"| {rgui_fonts['name']} (rgui/font) | `{rgui_fonts['version']} ({rgui_fonts['commit'][:12]})` "
+        f"| {rgui_fonts['license']} | https://github.com/libretro/retroarch-assets |"
+    )
 
     lines += [
         "",

@@ -49,6 +49,7 @@ notice="$dist/sources/io.gizlet.runtime-dos-extra-$version-NOTICE.md"
 source_tar="$dist/sources/io.gizlet.runtime-dos-extra-$version-source.tar"
 [ -s "$notice" ] || fail "missing NOTICE.md"
 [ -s "$source_tar" ] || fail "missing -source.tar"
+grep -Fq 'retroarch-assets' "$notice" || fail "NOTICE.md missing retroarch-assets attribution"
 
 python3 - "$source_tar" "$project/runtime/upstream_sources.json" <<'PY'
 import json, sys, tarfile
@@ -59,9 +60,11 @@ with tarfile.open(tar_path, "r") as tf:
 for item in upstreams:
     expected = f"upstream/{item['filename']}"
     assert expected in names, f"missing {expected} in {tar_path}"
+assert "assets/retroarch-assets-v1.22.0/rgui/font/bitmap10x10_chn.bin" in names, f"missing RGUI CJK font in {tar_path}"
+assert "assets/retroarch-assets-v1.22.0/COPYING" in names, f"missing retroarch-assets COPYING in {tar_path}"
 assert any(n.startswith("sources/glibc_") for n in names), f"missing glibc source in {tar_path}"
 assert any(n.startswith("sources/retroarch_") for n in names), f"missing retroarch source in {tar_path}"
-print(f"Verified {len(upstreams)} upstream tarballs + Debian sources in {tar_path}")
+print(f"Verified {len(upstreams)} upstream tarballs + RGUI fonts + Debian sources in {tar_path}")
 PY
 
 # Build Runtime 1 fixture from Bazel's fetched @forky_test debs.
